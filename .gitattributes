@@ -1,0 +1,2 @@
+# Third-party runtime bundled for the web demos: keep it out of language stats and diffs.
+docs/lib/** linguist-vendored -diff
