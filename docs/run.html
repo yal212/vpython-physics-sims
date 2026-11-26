@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation | Physics simulations in VPython</title>
+<script src="sims.js?v=2026-11-26a"></script>
+<script>
+  // Every asset URL carries ?v=: the blog at yal212.github.io registers a cache-first service
+  // worker for the whole origin, and it lets requests with a query string go to the network.
+  document.write('<link rel="stylesheet" href="style.css?v=' + SITE.version + '">');
+  document.write('<link rel="stylesheet" href="lib/glowscript-3.2/jquery-ui.custom.css?v=' + SITE.version + '">');
+</script>
+</head>
+<body>
+<header class="wrap runbar">
+  <nav class="crumbs" aria-label="Site">
+    <a href="./">All simulations</a>
+    <a id="source-link" href="#">Web version source</a>
+    <a id="original-link" href="#">Original script</a>
+  </nav>
+  <h1 id="sim-title">Loading…</h1>
+  <p class="zh" id="sim-zh" lang="zh-Hant"></p>
+  <p class="summary" id="sim-summary"></p>
+  <p class="meta" id="sim-meta"></p>
+  <details id="changes">
+    <summary>What changed in this web version</summary>
+    <div id="changes-body"></div>
+  </details>
+  <div class="controls">
+    <button class="button" type="button" id="restart">Restart simulation</button>
+    <span class="hint">Right-drag (or Ctrl-drag) to rotate the view. Scroll or pinch to zoom.</span>
+  </div>
+</header>
+
+<main class="wrap stage">
+  <div id="status" role="status">Loading the simulation engine (about 6 MB, first visit only)…</div>
+  <div id="glowscript" class="glowscript"></div>
+  <div id="printout"></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var V = SITE.version;
+  var LIB = "lib/glowscript-3.2/";
+  var status = document.getElementById("status");
+
+  function fail(message) {
+    status.className = "error";
+    status.textContent = message;
+    status.hidden = false;
+  }
+  // The runtime calls this for errors raised inside event callbacks.
+  window.__reportScriptError = function (err) { fail("The simulation stopped with an error:\n" + err); };
+
+  var slug = new URLSearchParams(location.search).get("sim");
+  var sim = window.findSim(slug);
+  if (!sim) {
+    document.getElementById("sim-title").textContent = "Simulation not found";
+    fail('There is no simulation called "' + (slug || "") + '". Pick one from the list of all simulations.');
+    return;
+  }
+
+  document.title = sim.title + " | Physics simulations in VPython";
+  document.getElementById("sim-title").textContent = sim.title;
+  document.getElementById("sim-zh").textContent = sim.zh;
+  document.getElementById("sim-summary").textContent = sim.summary;
+  document.getElementById("sim-meta").textContent =
+    sim.kind + ", week " + sim.week + " of the course. Original file: " + sim.original;
+  document.getElementById("source-link").href = SITE.repo + "/blob/main/docs/sims/" + sim.slug + ".py";
+  document.getElementById("original-link").href = SITE.repo + "/blob/main/" + sim.original;
+  document.getElementById("restart").addEventListener("click", function () { location.reload(); });
+
+  var body = document.getElementById("changes-body");
+  if (sim.changes.length === 0) {
+    var p = document.createElement("p");
+    p.textContent = "Nothing in the code. The original script runs as written; only a comment header was added at the top.";
+    body.appendChild(p);
+  } else {
+    var ol = document.createElement("ol");
+    sim.changes.forEach(function (c) {
+      var li = document.createElement("li");
+      li.textContent = c;
+      ol.appendChild(li);
+    });
+    body.appendChild(ol);
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src + "?v=" + V;
+      s.charset = "UTF-8";
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("Could not load " + src)); };
+      document.body.appendChild(s);
+    });
+  }
+
+  // Textures such as textures.earth resolve against this folder instead of an external server.
+  window.Jupyter_VPython = LIB + "data/";
+
+  var HEADER = /^\s*from\s+vpython\s+import\s*\*\s*\n/;
+
+  async function run() {
+    var srcPromise = fetch("sims/" + sim.slug + ".py?v=" + V).then(function (r) {
+      if (!r.ok) throw new Error("Could not load sims/" + sim.slug + ".py (HTTP " + r.status + ")");
+      return r.text();
+    });
+    for (const f of ["jquery.min.js", "jquery-ui.custom.min.js", "glow.3.2.min.js", "RSrun.3.2.min.js", "RScompiler.3.2.min.js"]) {
+      await loadScript(LIB + f);
+    }
+    var src = await srcPromise;
+    var program = HEADER.test(src) ? src.replace(HEADER, "Web VPython 3.2\n") : "Web VPython 3.2\n" + src;
+
+    var js;
+    try {
+      js = window.glowscript_compile(program, { lang: "vpython", version: "3.2" });
+    } catch (err) {
+      fail("The script did not compile:\n" + err);
+      return;
+    }
+    status.hidden = true;
+    window.__context = { glowscript_container: window.jQuery("#glowscript") };
+    // Text from print() goes below the simulation instead of the end of <body>.
+    window.print_options({ place: window.jQuery("#printout") });
+    try {
+      await runCompiled(js);
+    } catch (err) {
+      fail("The simulation stopped with an error:\n" + err);
+    }
+  }
+
+  run().catch(function (err) { fail(String(err)); });
+})();
+</script>
+<script>
+// Kept outside the strict-mode block: the compiled program is evaluated with direct eval,
+// which must run in sloppy mode so that it can declare __main__ in this function's scope.
+async function runCompiled(js) {
+  eval(js);
+  await __main__();
+}
+</script>
+</body>
+</html>

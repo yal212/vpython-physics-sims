@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics simulations in VPython</title>
+<meta name="description" content="VPython physics simulations from Chien Kuo High School's elective Programming & Simulation of Physical Phenomena (Spring 2025), running in the browser.">
+<script src="sims.js?v=2026-11-26a"></script>
+<script>
+  // ?v= on every asset: the blog on this origin runs a cache-first service worker that skips URLs with a query string.
+  document.write('<link rel="stylesheet" href="style.css?v=' + SITE.version + '">');
+</script>
+</head>
+<body>
+<header class="wrap masthead">
+  <h1>Physics simulations in VPython</h1>
+  <p class="zh" lang="zh-Hant">物理現象的程式設計與模擬</p>
+  <p class="lede">
+    Coursework from the elective <em>Programming &amp; Simulation of Physical Phenomena</em> at Taipei Municipal
+    Chien Kuo High School, Spring 2025: 28 simulations across seven topics, from projectiles and orbits to
+    collisions and waves, each one Newton's second law written as a time-stepping loop in Python. Eight of them
+    run below, in your browser.
+  </p>
+  <p class="links">
+    <a id="repo-link" href="https://github.com/yal212/vpython-physics-sims">All 28 scripts on GitHub</a>
+    <a id="readme-link" href="https://github.com/yal212/vpython-physics-sims#run-on-your-computer">Run them on your computer</a>
+  </p>
+  <p class="hint">Best on a computer. On a phone the wider simulations scroll sideways.</p>
+</header>
+
+<main class="wrap">
+  <ul class="plates" id="plates"></ul>
+</main>
+
+<footer class="wrap colophon">
+  <p>
+    The scripts follow templates and lecture notes from the course instructor
+    (<a href="https://hackmd.io/@h7CvUqnESC2MeiPzrsZQPg/HyMH--ovS">course notes on HackMD</a>).
+    Each web version keeps the original code and lists any change it needed at the top of the file.
+  </p>
+  <p>
+    The simulations run on <a href="https://www.glowscript.org/">Web VPython (GlowScript 3.2)</a>, MIT licence,
+    bundled with this site. These web pages were built with AI assistance.
+  </p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var V = SITE.version;
+  var list = document.getElementById("plates");
+  document.getElementById("repo-link").href = SITE.repo;
+  document.getElementById("readme-link").href = SITE.repo + "#run-on-your-computer";
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  SIMS.forEach(function (sim) {
+    var runHref = "run.html?sim=" + encodeURIComponent(sim.slug);
+    var li = el("li");
+    var fig = el("figure", "plate");
+
+    var frame = el("a", "frame");
+    frame.href = runHref;
+    frame.setAttribute("aria-label", "Run " + sim.title);
+    var img = el("img");
+    img.src = "assets/gif/" + sim.slug + ".gif?v=" + V;
+    img.alt = "Animation of the " + sim.title.toLowerCase() + " simulation";
+    img.loading = "lazy";
+    img.width = 480; img.height = 360;
+    img.onerror = function () {
+      img.remove();
+      frame.appendChild(el("span", "placeholder", sim.title));
+    };
+    frame.appendChild(img);
+    fig.appendChild(frame);
+
+    var cap = el("figcaption");
+    cap.appendChild(el("span", "tag", sim.kind + ", week " + sim.week));
+    cap.appendChild(el("h2", null, sim.title));
+    var zh = el("p", "zh-title", sim.zh);
+    zh.lang = "zh-Hant";
+    cap.appendChild(zh);
+    cap.appendChild(el("p", "summary", sim.summary));
+
+    var actions = el("p", "actions");
+    var run = el("a", "button", "Run simulation");
+    run.href = runHref;
+    actions.appendChild(run);
+    var src = el("a", null, "Source");
+    src.href = SITE.repo + "/blob/main/docs/sims/" + sim.slug + ".py";
+    actions.appendChild(src);
+    cap.appendChild(actions);
+
+    fig.appendChild(cap);
+    li.appendChild(fig);
+    list.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
