@@ -1,0 +1,35 @@
+GlowScript / Web VPython 3.2 runtime, bundled so the demos keep working unchanged.
+
+Source:  https://github.com/vpython/glowscript
+Commit:  3ca3b0ba84b3a53ee4c7105a657d7d5fef7cb7d0
+Files:   GlowScriptOffline/glowscript_libraries/  (copied here unchanged; ide.css, editor.js,
+         split.min.js, compiler.3.2.min.js, symbols.3.2.min.js and the two 3-D text font files are
+         left out because the demos do not use them)
+         GlowScriptOffline/glowscript_data/earth_texture.jpg  ->  data/earth_texture.jpg
+Licence: LICENSE.txt (MIT, plus the notices it carries for RapydScript-NG and other components)
+
+SHA-256 of each bundled file:
+  cb2569abcf4a8260b662dc0b04013736dec29cadcabc018f810b90bc760ed1db  data/earth_texture.jpg
+  3c3393eb04a9ffa8016dad9d296e6c7db171673788db71c3bcab7847903f45e0  glow.3.2.min.js
+  c7bcc76fb23c0430b36ec448eb79f8bc34129dae95da10f3c14ed0eacdf2f1b9  images/animated-overlay.gif
+  9e867b8f308f2187cf2562642117dbc116003602039bfa33429f36f2a150bfb9  images/ui-bg_flat_0_aaaaaa_40x100.png
+  6a35af3ff9d6f57c4323fd52710b80bc5025ba87b03e57742fd31522fad316a3  images/ui-bg_flat_55_fbec88_40x100.png
+  febbc5fac0f9465a19e01501a29417e859c09b703fa96f82caecf9b0f93bae2e  images/ui-bg_glass_75_d0e5f5_1x400.png
+  2889b4f65c97dbec51311dd8a5c665d45cad8d808485670fbaa3c1814420babe  images/ui-bg_glass_85_dfeffc_1x400.png
+  1c502185df5195d2045ef49c9a0ee76034e55a4b2dbf9152be40b496ac369489  images/ui-bg_glass_95_fef1ec_1x400.png
+  51aaab801da100c14074ee363984cca28a6a92631ce49814b9e5d4126a51cf52  images/ui-bg_gloss-wave_55_5c9ccc_500x100.png
+  5370afb860c636965872fa5ea036cd05b33ccbed9a710e7a7f59e581c7a29cfd  images/ui-bg_inset-hard_100_f5f8f9_1x100.png
+  4d8a40a5c37ea1cb549b16aa1707adeeb9f8b744feceae13c0140bcb5a04343e  images/ui-bg_inset-hard_100_fcfdfd_1x100.png
+  1c88a762a4cafeafb9c57d3b3099c9a4d91b392903152b59bed2cd322b4940ea  images/ui-icons_217bc0_256x240.png
+  3d3e274632c78c97b550bb7d2291462e2584f523a15cdc1b9535e7bfabd0ce30  images/ui-icons_2e83ff_256x240.png
+  31b69d43ded5ece6deeef2d10ea20407b3708d6b5b557d7a3ce67500c1549a2b  images/ui-icons_469bdd_256x240.png
+  fa3ac7cb805fc218a80c3acb6738fc056e8cc3c59190947b82805795d93ad7e8  images/ui-icons_6da8d5_256x240.png
+  003822ed55ad9191e071798370e41363a617b138eae18623ad9d864ca5f357ce  images/ui-icons_cd0a0a_256x240.png
+  948350c94c94def167cfaa1dbcbdd84aa85aef700c233d744060261cd7ff9d94  images/ui-icons_d8e7f3_256x240.png
+  b2362b3c381496437c4ef02b0991d05be0f3722d0fbeaa73f9a41ac34210c85d  images/ui-icons_f9bd01_256x240.png
+  d9e0b96bb25786b81d97dbf83bd379a05ee0269ff36fcbdbd3ec5ed9d71be355  jquery-ui.custom.css
+  c4d8dbe77feb63e5a61bee0bead4e5f66e8fa6a927599bd1b74aced52467273c  jquery-ui.custom.min.js
+  5f1ab65fe2ad6b381a1ae036716475bf78c9b2e309528cf22170c1ddeefddcbf  jquery.min.js
+  583e33fb722caf9d95786f5dcdbc150062ecead771d0f6433dadb53aba1f4c26  LICENSE.txt
+  34882453a6a1a66f1c8ba87239553e90e11e408995974686b781b42eb45ff9d8  RScompiler.3.2.min.js
+  2735844b615f87b4147e9cb2b90bf8a7a15da208fc8876eae469fc98861e429d  RSrun.3.2.min.js
